@@ -1,0 +1,95 @@
+
+body,*{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+h1 {
+    font-size: 3.6em;
+}
+h2 {
+    font-size: 2.7em;
+}
+h3 {
+    font-size: 2.1em;
+}
+h4 {
+    font-size: 1.8em;
+}
+.wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.content{
+    width: 80%;
+    margin: 1.5em 0;
+    padding: 0 1em;
+}
+.element{
+    max-width: 34em;
+}
+
+.wrapper div:nth-child(1) .element p::first-letter{
+    font-size: 2.0em;
+    color: red;
+    font-style: italic;
+    font-weight: bold;
+}
+.wrapper div:nth-child(2) .element p::first-line{
+    color: red;
+    font-style: italic;
+}
+input[type="text"] {
+    outline: none;
+}
+.wrapper div:nth-child(3) .element{
+    max-width: 65em;
+}
+.wrapper div:nth-child(3) .element input:nth-child(1):focus {
+    color: #3c9660;
+    font-weight: bold;
+}
+.wrapper div:nth-child(3) .element input:nth-child(2):focus {
+    color: #fcb76e;
+    border: 3px solid #fcb76e;
+}
+.wrapper div:nth-child(3) .element input:nth-child(3):focus {
+    width: 30em;
+}
+.wrapper div:nth-child(n+4):nth-child(-n+5) .element p::before{
+    content: "Начало: ";
+}
+.wrapper div:nth-child(n+4):nth-child(-n+5) .element p::after{
+    content: " :Конец!";
+}
+.wrapper div:nth-child(5) .element p::before{
+    color:red;
+}
+.wrapper div:nth-child(5) .element p::after{
+    color: green;
+}
+.wrapper div:nth-child(6) .element,
+.wrapper div:nth-child(8) .element,
+.wrapper div:nth-child(9) .element{
+    counter-reset: list;
+}
+.wrapper div:nth-child(n+6):nth-child(-n+9) .element p::before{
+    content: "Абзац № " counter(list) " ";
+    counter-increment: list;
+}
+.wrapper div:nth-child(7) .element{
+    counter-reset: list+7;
+}
+.wrapper div:nth-child(8) .element p:nth-of-type(5){
+    counter-set: list 0;
+}
+.wrapper div:nth-child(9) .element p:nth-of-type(5){
+    counter-set: list 17;
+}
+
+
+
+
